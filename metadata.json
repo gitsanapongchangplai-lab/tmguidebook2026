@@ -1,0 +1,6 @@
+{
+  "name": "TM Petition Guidebook (Personal Beta)",
+  "description": "คู่มือค้นคว้าแนวคำพิพากษาศาลฎีกาและคำวินิจฉัยคณะกรรมการเครื่องหมายการค้า ตาม พ.ร.บ.เครื่องหมายการค้า พ.ศ. 2534 (Personal Beta Project · Static Edition)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

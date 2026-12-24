@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Source Serif 4", "Noto Serif Thai", Georgia, serif;
+  --font-sans: "IBM Plex Sans Thai", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-page: #f9f8f4;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f2efe9;
+  --bg-hover: #eae6dd;
+  --text-primary: #1a1d21;
+  --text-secondary: #5b616e;
+  --text-tertiary: #7c828f;
+  --brand-primary: #183654;
+  --brand-primary-hover: #10263d;
+  --border-hairline: #e5e1d8;
+  --border-strong: #cfc9bc;
+  --status-positive: #0e6b47;
+  --status-positive-bg: #eef7f3;
+  --status-negative: #a62c2b;
+  --status-negative-bg: #fdf1f1;
+  --accent-gold: #9a6b16;
+  --accent-gold-bg: #fcf6e8;
+}
+
+.dark {
+  --bg-page: #0e1116;
+  --bg-surface: #161b22;
+  --bg-subtle: #1e2530;
+  --bg-hover: #242c39;
+  --text-primary: #eceef2;
+  --text-secondary: #9aa3b2;
+  --text-tertiary: #758091;
+  --brand-primary: #7cb2e8;
+  --brand-primary-hover: #9bc5ef;
+  --border-hairline: #28303d;
+  --border-strong: #394456;
+  --status-positive: #34d399;
+  --status-positive-bg: rgba(16, 185, 129, 0.13);
+  --status-negative: #f87171;
+  --status-negative-bg: rgba(248, 113, 113, 0.13);
+  --accent-gold: #fbbf24;
+  --accent-gold-bg: rgba(251, 191, 36, 0.14);
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbars for sidebar & drawers */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 9999px;
+}
+
+@keyframes flashHighlight {
+  0% {
+    box-shadow: 0 0 0 3px rgba(154, 107, 22, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(154, 107, 22, 0);
+  }
+}
+
+.animate-flash-highlight {
+  animation: flashHighlight 1.6s ease-out;
+}
