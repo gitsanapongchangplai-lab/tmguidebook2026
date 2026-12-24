@@ -50,39 +50,40 @@ export const HomeView: React.FC<HomeViewProps> = ({
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <div className="mx-auto max-w-6xl px-3.5 py-5 sm:px-6 sm:py-14 lg:px-8">
       {/* Editorial Hero Section */}
       <section className="mx-auto max-w-3xl text-center">
-        <div className="inline-flex items-center gap-2 font-mono text-xs tracking-wider text-[var(--accent-gold)] uppercase">
+        <div className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-wider text-[var(--accent-gold)] uppercase sm:gap-2 sm:text-xs">
           <FlaskConical className="h-3.5 w-3.5" />
           <span>{BETA_PROJECT_INFO.badge}</span>
           <span className="text-[var(--text-tertiary)]">·</span>
-          <span className="text-[var(--text-secondary)]">Static Public Edition</span>
+          <span className="text-[var(--text-secondary)]">Static Edition</span>
         </div>
 
-        <h1 className="font-editorial mt-4 text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-[42px] lg:leading-[1.2]">
+        <h1 className="font-editorial mt-2.5 text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:mt-4 sm:text-4xl lg:text-[42px] lg:leading-[1.2]">
           คู่มือวางแผนคำขอเครื่องหมายการค้า
         </h1>
 
-        <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
+        <p className="mx-auto mt-2 max-w-2xl text-xs leading-relaxed text-[var(--text-secondary)] sm:mt-3 sm:text-base">
           คลังค้นคว้าแนวคำพิพากษาศาลฎีกาและคำวินิจฉัยคณะกรรมการเครื่องหมายการค้าตาม
           พ.ร.บ.เครื่องหมายการค้า พ.ศ. 2534 สำหรับเทียบเคียงหลักเกณฑ์และรวบรวมวรรคทองประกอบการศึกษาร่างคำขอ
         </p>
 
         {/* Quick Search Form */}
-        <form onSubmit={handleSubmit} className="mx-auto mt-8 max-w-2xl">
+        <form onSubmit={handleSubmit} className="mx-auto mt-6 max-w-2xl sm:mt-8">
           <div className="flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] p-1.5 transition-colors focus-within:border-[var(--brand-primary)]">
-            <Search className="ml-2.5 h-5 w-5 shrink-0 text-[var(--text-tertiary)]" />
+            <Search className="ml-2 h-5 w-5 shrink-0 text-[var(--text-tertiary)] sm:ml-2.5" />
             <input
-              type="text"
+              type="search"
+              enterKeyHint="search"
               value={quickQuery}
               onChange={(e) => setQuickQuery(e.target.value)}
-              placeholder="ค้นหาคำสำคัญ ชื่อเครื่องหมาย เลขฎีกา จำพวกสินค้า หรือ #แฮชแท็ก..."
-              className="w-full bg-transparent py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none sm:text-base"
+              placeholder="ค้นหาคำสำคัญ ชื่อเครื่องหมาย เลขฎีกา..."
+              className="min-h-[40px] w-full min-w-0 bg-transparent py-2 text-base text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none"
             />
             <button
               type="submit"
-              className="shrink-0 whitespace-nowrap rounded-md bg-[var(--brand-primary)] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[var(--brand-primary-hover)] dark:text-[#0E1116]"
+              className="min-h-[40px] shrink-0 whitespace-nowrap rounded-md bg-[var(--brand-primary)] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[var(--brand-primary-hover)] dark:text-[#0E1116]"
             >
               ค้นหา
             </button>
@@ -118,66 +119,66 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </form>
       </section>
 
-      {/* Editorial Stat Strip (hairline dividers, no nested card clutter) */}
+      {/* Editorial Stat Strip (4-col compact row even on mobile) */}
       <section
         aria-label="สรุปสถิติคลังบรรทัดฐาน"
-        className="mt-10 border-y border-[var(--border-hairline)] py-5"
+        className="mt-6 border-y border-[var(--border-hairline)] py-3.5 sm:mt-10 sm:py-5"
       >
-        <div className="grid grid-cols-2 gap-y-4 sm:grid-cols-4 sm:divide-x sm:divide-[var(--border-hairline)]">
-          <div className="px-3 text-center">
-            <div className="font-mono text-2xl font-semibold text-[var(--text-primary)] tabular-nums">
+        <div className="grid grid-cols-4 divide-x divide-[var(--border-hairline)]">
+          <div className="px-1.5 text-center sm:px-3">
+            <div className="font-mono text-base font-semibold text-[var(--text-primary)] tabular-nums sm:text-2xl">
               {globalStats.total.toLocaleString()}
             </div>
-            <div className="mt-0.5 text-xs text-[var(--text-secondary)]">
-              คำวินิจฉัยในคลังทั้งหมด
+            <div className="mt-0.5 text-[10px] text-[var(--text-secondary)] sm:text-xs">
+              ทั้งหมด
             </div>
           </div>
-          <div className="px-3 text-center">
-            <div className="font-mono text-2xl font-semibold text-[var(--text-primary)] tabular-nums">
+          <div className="px-1.5 text-center sm:px-3">
+            <div className="font-mono text-base font-semibold text-[var(--text-primary)] tabular-nums sm:text-2xl">
               {globalStats.supremeCourt.toLocaleString()}
             </div>
-            <div className="mt-0.5 text-xs text-[var(--text-secondary)]">
-              คำพิพากษาศาลฎีกา
+            <div className="mt-0.5 text-[10px] text-[var(--text-secondary)] sm:text-xs">
+              ศาลฎีกา
             </div>
           </div>
-          <div className="px-3 text-center">
-            <div className="font-mono text-2xl font-semibold text-[var(--text-primary)] tabular-nums">
+          <div className="px-1.5 text-center sm:px-3">
+            <div className="font-mono text-base font-semibold text-[var(--text-primary)] tabular-nums sm:text-2xl">
               {globalStats.dipBoard.toLocaleString()}
             </div>
-            <div className="mt-0.5 text-xs text-[var(--text-secondary)]">
-              คำวินิจฉัยคณะกรรมการฯ
+            <div className="mt-0.5 text-[10px] text-[var(--text-secondary)] sm:text-xs">
+              คกก.ฯ
             </div>
           </div>
-          <div className="px-3 text-center">
-            <div className="font-mono text-2xl font-semibold text-[var(--text-primary)] tabular-nums">
+          <div className="px-1.5 text-center sm:px-3">
+            <div className="font-mono text-xs font-semibold text-[var(--text-primary)] tabular-nums sm:text-2xl">
               {globalStats.minYear && globalStats.maxYear
                 ? `${globalStats.minYear}–${globalStats.maxYear}`
                 : '—'}
             </div>
-            <div className="mt-0.5 text-xs text-[var(--text-secondary)]">
-              ช่วงปี พ.ศ. ที่ครอบคลุม
+            <div className="mt-0.5 text-[10px] text-[var(--text-secondary)] sm:text-xs">
+              ช่วงปี พ.ศ.
             </div>
           </div>
         </div>
       </section>
 
       {/* 3 Petition Category Cards */}
-      <section className="mt-10">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
+      <section className="mt-6 sm:mt-10">
+        <div className="mb-3.5 flex flex-wrap items-end justify-between gap-2 sm:mb-5">
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-[var(--text-tertiary)]">
+            <p className="font-mono text-[10px] uppercase tracking-widest text-[var(--text-tertiary)] sm:text-xs">
               Statutory Index
             </p>
-            <h2 className="font-editorial mt-1 text-2xl font-semibold text-[var(--text-primary)]">
+            <h2 className="font-editorial mt-0.5 text-lg font-semibold text-[var(--text-primary)] sm:mt-1 sm:text-2xl">
               เลือกหมวดคำขอตามโครงสร้างกฎหมาย
             </h2>
           </div>
-          <p className="text-xs text-[var(--text-secondary)]">
+          <p className="hidden text-xs text-[var(--text-secondary)] sm:block">
             กดเข้าสู่แต่ละหมวดเพื่อดูสถิติรายมาตรา เทียบสองฝั่ง และรวบรวมวรรคทอง
           </p>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-3.5 sm:gap-5 md:grid-cols-3">
           {PETITION_LIST.map((petition) => {
             const pItems = precedents.filter((p) => p.petitionType === petition.id);
             const pStats = computePrecedentStats(pItems);
@@ -191,7 +192,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 key={petition.id}
                 type="button"
                 onClick={() => onSelectPetition(petition.id)}
-                className="group flex flex-col justify-between rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 text-left transition-all hover:border-[var(--brand-primary)]"
+                className="group flex flex-col justify-between rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 text-left transition-all hover:border-[var(--brand-primary)] sm:p-6"
               >
                 <div>
                   <div className="flex items-baseline justify-between gap-2">

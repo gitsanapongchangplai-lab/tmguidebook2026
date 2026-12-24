@@ -17,7 +17,7 @@ export const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
       onClick={onClose}
     >
       <div
@@ -25,8 +25,11 @@ export const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
         aria-modal="true"
         aria-label="ยืนยันการลบคำวินิจฉัย"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 shadow-2xl"
+        className="pb-safe w-full max-w-md rounded-t-2xl border-t border-[var(--border-strong)] bg-[var(--bg-surface)] p-5 shadow-2xl sm:rounded-xl sm:border sm:p-6"
       >
+        <div className="mb-3 flex justify-center sm:hidden">
+          <span className="h-1 w-10 rounded-full bg-[var(--border-strong)]" />
+        </div>
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2.5 text-[var(--status-negative)]">
             <AlertTriangle className="h-5 w-5 shrink-0" />
@@ -37,7 +40,7 @@ export const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="rounded p-1 text-[var(--text-tertiary)] hover:bg-[var(--bg-subtle)]"
+            className="flex h-9 w-9 items-center justify-center rounded text-[var(--text-tertiary)] hover:bg-[var(--bg-subtle)] sm:h-7 sm:w-7"
           >
             <X className="h-4 w-4" />
           </button>
@@ -53,11 +56,11 @@ export const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
           </p>
         )}
 
-        <div className="mt-5 flex justify-end gap-2">
+        <div className="mt-5 flex gap-2 sm:justify-end">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md border border-[var(--border-hairline)] px-4 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]"
+            className="min-h-[44px] flex-1 rounded-md border border-[var(--border-hairline)] px-4 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] sm:min-h-0 sm:flex-none"
           >
             ยกเลิก
           </button>
@@ -67,7 +70,7 @@ export const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
               onConfirm(item);
               onClose();
             }}
-            className="rounded-md bg-[var(--status-negative)] px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+            className="min-h-[44px] flex-1 rounded-md bg-[var(--status-negative)] px-4 py-2 text-sm font-medium text-white hover:opacity-90 sm:min-h-0 sm:flex-none"
           >
             ลบออกจากเครื่อง
           </button>

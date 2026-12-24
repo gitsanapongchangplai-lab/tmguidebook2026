@@ -19,6 +19,7 @@ import {
   getSafeExternalUrl,
 } from './utils/precedentUtils';
 import { TopBar } from './components/TopBar';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import { HomeView } from './components/HomeView';
 import { SectionExplorerView } from './components/SectionExplorerView';
 import { SearchResultsView } from './components/SearchResultsView';
@@ -637,7 +638,7 @@ export default function App() {
       </div>
 
       {/* Editorial Footer with Personal Beta Project Framing */}
-      <footer className="mt-12 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+      <footer className="mt-10 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))] lg:mt-12 lg:pb-0">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-3 px-4 py-6 text-xs text-[var(--text-secondary)] sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div className="flex items-start gap-2 sm:items-center">
             <FlaskConical className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-gold)] sm:mt-0" />
@@ -648,6 +649,24 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {/* One-Handed Mobile Bottom Navigation Bar */}
+      <MobileBottomNav
+        route={route}
+        activePetition={activePetition}
+        basketCount={basketItems.length}
+        basketOpen={basketOpen}
+        onNavigateHome={() => {
+          setBasketOpen(false);
+          setRoute('home');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+        onSelectPetition={(type) => {
+          setBasketOpen(false);
+          handleSelectPetition(type);
+        }}
+        onOpenBasket={() => setBasketOpen((prev) => !prev)}
+      />
 
       {/* Overlays & Modals */}
       <CommandPalette
@@ -703,10 +722,10 @@ export default function App() {
         onResetAllLocalData={handleResetAllLocalData}
       />
 
-      {/* Toast Notifications */}
+      {/* Toast Notifications (Positioned cleanly above Mobile Bottom Nav) */}
       <div
         aria-live="polite"
-        className="pointer-events-none fixed right-4 bottom-4 z-50 flex flex-col gap-2"
+        className="pointer-events-none fixed inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))] z-50 flex flex-col gap-2 sm:inset-x-auto sm:right-4 lg:bottom-4"
       >
         {toasts.map((t) => (
           <div

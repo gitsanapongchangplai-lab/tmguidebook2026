@@ -4,8 +4,10 @@ import {
   ChevronRight,
   Clock,
   Layers,
+  ListTree,
   Plus,
   RotateCcw,
+  X,
 } from 'lucide-react';
 import type {
   EnrichedPrecedent,
@@ -74,10 +76,12 @@ export const SectionExplorerView: React.FC<SectionExplorerViewProps> = ({
   const petition = PETITIONS[petitionType];
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [statuteExpanded, setStatuteExpanded] = useState(false);
   const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
 
   useEffect(() => {
     setVisibleLimit(PAGE_SIZE);
+    setStatuteExpanded(false);
   }, [petitionType, activeSectionId, filters, viewMode]);
 
   const petitionPrecedents = useMemo(
@@ -129,14 +133,14 @@ export const SectionExplorerView: React.FC<SectionExplorerViewProps> = ({
           onSelectSection('all');
           onAfterPick?.();
         }}
-        className={`flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-xs font-medium transition-colors ${
+        className={`flex min-h-[44px] w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm font-medium transition-colors lg:min-h-0 lg:text-xs ${
           activeSectionId === 'all'
             ? 'bg-[var(--brand-primary)] text-white dark:text-[#0E1116]'
             : 'border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--brand-primary)]'
         }`}
       >
         <span className="flex items-center gap-2">
-          <Layers className="h-3.5 w-3.5 shrink-0" />
+          <Layers className="h-4 w-4 shrink-0 lg:h-3.5 lg:w-3.5" />
           <span>ทุกมาตราในหมวด{petition.title}</span>
         </span>
         <span className="font-mono tabular-nums opacity-85">{petitionPrecedents.length}</span>
@@ -149,21 +153,21 @@ export const SectionExplorerView: React.FC<SectionExplorerViewProps> = ({
             <button
               type="button"
               onClick={() => toggleGroup(group.id)}
-              className="flex w-full items-start justify-between gap-2 px-1 text-left"
+              className="flex min-h-[40px] w-full items-center justify-between gap-2 px-1 text-left lg:min-h-0 lg:items-start"
             >
-              <span className="text-xs font-semibold text-[var(--text-primary)]">
+              <span className="text-sm font-semibold text-[var(--text-primary)] lg:text-xs">
                 <span className="mr-1.5 font-mono text-[var(--text-tertiary)]">{group.code}</span>
                 {group.title}
               </span>
               {isCollapsed ? (
-                <ChevronRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--text-tertiary)]" />
+                <ChevronRight className="h-4 w-4 shrink-0 text-[var(--text-tertiary)] lg:mt-0.5 lg:h-3.5 lg:w-3.5" />
               ) : (
-                <ChevronDown className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--text-tertiary)]" />
+                <ChevronDown className="h-4 w-4 shrink-0 text-[var(--text-tertiary)] lg:mt-0.5 lg:h-3.5 lg:w-3.5" />
               )}
             </button>
 
             {!isCollapsed && (
-              <ul className="mt-2 space-y-0.5">
+              <ul className="mt-1.5 space-y-0.5">
                 {group.subsections.map((sub) => {
                   const isActive = activeSectionId === sub.id;
                   const count = sectionCounts[sub.id] || 0;
@@ -175,7 +179,7 @@ export const SectionExplorerView: React.FC<SectionExplorerViewProps> = ({
                           onSelectSection(sub.id);
                           onAfterPick?.();
                         }}
-                        className={`flex w-full items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-left text-xs transition-colors ${
+                        className={`flex min-h-[44px] w-full items-center justify-between gap-2 rounded-md px-3 py-2 text-left text-sm transition-colors lg:min-h-0 lg:px-2.5 lg:py-1.5 lg:text-xs ${
                           isActive
                             ? 'bg-[var(--bg-subtle)] font-semibold text-[var(--brand-primary)]'
                             : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]/60 hover:text-[var(--text-primary)]'
@@ -183,7 +187,7 @@ export const SectionExplorerView: React.FC<SectionExplorerViewProps> = ({
                       >
                         <span className="truncate">{sub.label}</span>
                         <span
-                          className={`shrink-0 font-mono text-[11px] tabular-nums ${
+                          className={`shrink-0 font-mono text-xs tabular-nums lg:text-[11px] ${
                             count > 0 ? 'text-[var(--text-tertiary)]' : 'opacity-40'
                           }`}
                         >
@@ -202,29 +206,76 @@ export const SectionExplorerView: React.FC<SectionExplorerViewProps> = ({
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-      {/* Mobile Section Picker */}
-      <div className="mb-4 lg:hidden">
+    <div className="mx-auto max-w-7xl px-3 py-3 sm:px-6 sm:py-6 lg:px-8">
+      {/* Mobile Section Trigger Button (Slim & spacious) */}
+      <div className="mb-2.5 lg:hidden">
         <button
           type="button"
-          onClick={() => setMobileMenuOpen((v) => !v)}
-          className="flex w-full items-center justify-between rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-3 text-left text-sm font-medium text-[var(--text-primary)]"
+          onClick={() => setMobileMenuOpen(true)}
+          className="flex min-h-[40px] w-full items-center justify-between gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-left text-xs font-medium text-[var(--text-primary)] active:scale-[0.99]"
         >
-          <span className="truncate">
-            {activeSub ? `${activeSub.statRef} — ${activeSub.label}` : `ทุกมาตราในหมวด${petition.title}`}
+          <span className="flex min-w-0 items-center gap-2">
+            <ListTree className="h-3.5 w-3.5 shrink-0 text-[var(--brand-primary)]" />
+            <span className="truncate">
+              {activeSub ? `${activeSub.statRef} — ${activeSub.label}` : `ทุกมาตราในหมวด${petition.title}`}
+            </span>
           </span>
-          <ChevronDown
-            className={`h-4 w-4 shrink-0 text-[var(--text-tertiary)] transition-transform ${
-              mobileMenuOpen ? 'rotate-180' : ''
-            }`}
-          />
+          <span className="shrink-0 text-[11px] font-semibold text-[var(--brand-primary)]">
+            เปลี่ยนมาตรา
+          </span>
         </button>
-        {mobileMenuOpen && (
-          <div className="mt-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
-            {renderSectionTree(() => setMobileMenuOpen(false))}
-          </div>
-        )}
       </div>
+
+      {/* One-Handed Floating Section Picker Button (Compact Mobile Thumb Zone) */}
+      <button
+        type="button"
+        onClick={() => setMobileMenuOpen(true)}
+        className="fixed right-3 bottom-[calc(4.35rem+env(safe-area-inset-bottom,0px))] z-30 flex h-9.5 items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 px-3.5 text-xs font-semibold text-[var(--brand-primary)] shadow-md backdrop-blur-md active:scale-95 lg:hidden"
+      >
+        <ListTree className="h-3.5 w-3.5 shrink-0" />
+        <span>สารบัญมาตรา</span>
+      </button>
+
+      {/* Mobile Bottom Sheet Section Picker */}
+      {mobileMenuOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-end bg-black/50 backdrop-blur-[2px] lg:hidden"
+          onClick={() => setMobileMenuOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="เลือกมาตรา"
+            onClick={(e) => e.stopPropagation()}
+            className="pb-safe flex max-h-[82dvh] w-full flex-col rounded-t-2xl border-t border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl"
+          >
+            <div className="flex flex-col items-center pt-2.5 pb-1">
+              <span className="h-1 w-10 rounded-full bg-[var(--border-strong)]" />
+            </div>
+            <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-4 py-3">
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-widest text-[var(--text-tertiary)]">
+                  หมวด {petition.code} · สารบัญมาตรา
+                </div>
+                <h2 className="font-editorial text-base font-semibold text-[var(--text-primary)]">
+                  {petition.title}
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="ปิด"
+                className="flex h-10 w-10 items-center justify-center rounded-md text-[var(--text-tertiary)] hover:bg-[var(--bg-subtle)]"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <div className="thin-scroll flex-1 overflow-y-auto p-4">
+              {renderSectionTree(() => setMobileMenuOpen(false))}
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="flex items-start gap-7">
         {/* Desktop Sticky Section Sidebar */}
@@ -241,16 +292,16 @@ export const SectionExplorerView: React.FC<SectionExplorerViewProps> = ({
         </aside>
 
         {/* Main Reading & Comparison Column */}
-        <main className="min-w-0 flex-1 space-y-5">
+        <main className="min-w-0 flex-1 space-y-3 sm:space-y-5">
           {/* Statutory Provision Header Card */}
-          <section className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-6">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <div className="font-mono text-xs uppercase tracking-widest text-[var(--brand-primary)]">
+          <section className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 sm:p-6">
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div className="min-w-0">
+                <div className="font-mono text-[10px] uppercase tracking-widest text-[var(--brand-primary)] sm:text-xs">
                   หมวด {petition.code} {petition.title}
                   {activeSub ? ` · ${activeSub.code}` : ' · ภาพรวมทุกมาตรา'}
                 </div>
-                <h1 className="font-editorial mt-1 text-2xl font-semibold text-[var(--text-primary)] sm:text-[26px]">
+                <h1 className="font-editorial mt-0.5 text-lg font-semibold text-[var(--text-primary)] sm:mt-1 sm:text-[26px]">
                   {activeSub ? activeSub.statRef : `แนวบรรทัดฐานคำขอ${petition.title}`}
                 </h1>
               </div>
@@ -263,19 +314,30 @@ export const SectionExplorerView: React.FC<SectionExplorerViewProps> = ({
                     activeSub ? activeSub.id : petition.groups[0].subsections[0].id
                   )
                 }
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-page)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)]"
+                className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg-page)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)] sm:px-3 sm:py-1.5 sm:text-xs"
               >
                 <Plus className="h-3.5 w-3.5" />
-                <span>เพิ่มฎีกาในมาตรานี้</span>
+                <span>เพิ่มฎีกา</span>
               </button>
             </div>
 
-            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)]">
+            <p
+              className={`mt-2 max-w-3xl text-xs leading-relaxed text-[var(--text-secondary)] sm:mt-3 sm:text-sm ${
+                statuteExpanded ? '' : 'line-clamp-2 sm:line-clamp-none'
+              }`}
+            >
               {activeSub ? activeSub.desc : petition.shortDesc}
             </p>
+            <button
+              type="button"
+              onClick={() => setStatuteExpanded((v) => !v)}
+              className="mt-1 text-[11px] font-medium text-[var(--brand-primary)] sm:hidden"
+            >
+              {statuteExpanded ? 'ย่อตัวบท' : 'อ่านตัวบทเต็ม'}
+            </button>
 
-            <div className="mt-4 flex items-center gap-2 border-t border-[var(--border-hairline)] pt-3 text-xs text-[var(--text-tertiary)]">
-              <Clock className="h-3.5 w-3.5 shrink-0 text-[var(--accent-gold)]" />
+            <div className="mt-2.5 flex items-start gap-1.5 border-t border-[var(--border-hairline)] pt-2.5 text-[11px] text-[var(--text-tertiary)] sm:mt-4 sm:items-center sm:pt-3 sm:text-xs">
+              <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-gold)] sm:mt-0" />
               <span>{petition.timeframe}</span>
             </div>
           </section>

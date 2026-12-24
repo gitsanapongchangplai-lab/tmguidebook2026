@@ -80,15 +80,15 @@ export const PrecedentCard: React.FC<PrecedentCardProps> = ({
   return (
     <article
       id={`precedent-${item.id}`}
-      className={`rounded-lg border bg-[var(--bg-surface)] transition-colors ${
+      className={`min-w-0 rounded-lg border bg-[var(--bg-surface)] transition-colors ${
         isHighlighted
           ? 'animate-flash-highlight border-[var(--accent-gold)]'
           : 'border-[var(--border-hairline)] hover:border-[var(--border-strong)]'
-      } ${compact ? 'p-4' : 'p-5 sm:p-6'}`}
+      } ${compact ? 'p-3.5 sm:p-4' : 'p-4 sm:p-6'}`}
     >
       {/* Top Metadata Strip (Zero-pill clean typographic separators) */}
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 text-xs break-words">
           <span
             className={`inline-flex items-center gap-1.5 font-semibold ${
               isPositive
@@ -151,7 +151,7 @@ export const PrecedentCard: React.FC<PrecedentCardProps> = ({
             type="button"
             onClick={() => onToggleStar(item.id)}
             title={isStarred ? 'นำดาวออก' : 'ติดดาวเก็บไว้อ่าน'}
-            className={`flex h-7.5 w-7.5 items-center justify-center rounded-md transition-colors ${
+            className={`flex h-9 w-9 items-center justify-center rounded-md transition-colors sm:h-7.5 sm:w-7.5 ${
               isStarred
                 ? 'bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
                 : 'text-[var(--text-tertiary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]'
@@ -164,26 +164,26 @@ export const PrecedentCard: React.FC<PrecedentCardProps> = ({
             type="button"
             onClick={() => onEditCase(item)}
             title="แก้ไขคำวินิจฉัยนี้ในเครื่อง"
-            className="flex h-7.5 w-7.5 items-center justify-center rounded-md text-[var(--text-tertiary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+            className="flex h-9 w-9 items-center justify-center rounded-md text-[var(--text-tertiary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] sm:h-7.5 sm:w-7.5"
           >
-            <Pencil className="h-3.5 w-3.5" />
+            <Pencil className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
           </button>
 
           <button
             type="button"
             onClick={() => onDeleteCase(item)}
             title="ลบออกจากรายการในเครื่อง"
-            className="flex h-7.5 w-7.5 items-center justify-center rounded-md text-[var(--text-tertiary)] transition-colors hover:bg-[var(--status-negative-bg)] hover:text-[var(--status-negative)]"
+            className="flex h-9 w-9 items-center justify-center rounded-md text-[var(--text-tertiary)] transition-colors hover:bg-[var(--status-negative-bg)] hover:text-[var(--status-negative)] sm:h-7.5 sm:w-7.5"
           >
-            <Trash2 className="h-3.5 w-3.5" />
+            <Trash2 className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
           </button>
         </div>
       </div>
 
       {/* Mark Name Heading */}
       <h3
-        className={`font-editorial mt-2.5 font-semibold text-[var(--text-primary)] ${
-          compact ? 'text-base leading-snug' : 'text-lg leading-snug sm:text-[19px]'
+        className={`font-editorial mt-2 break-words font-semibold text-[var(--text-primary)] ${
+          compact ? 'text-[15px] leading-snug sm:text-base' : 'text-[16px] leading-snug sm:text-[19px]'
         }`}
       >
         <HighlightText text={item.markName} query={searchQuery} />
@@ -191,25 +191,25 @@ export const PrecedentCard: React.FC<PrecedentCardProps> = ({
 
       {/* Issue Summary */}
       {item.issueSummary && (
-        <p className="mt-2 max-w-prose text-sm leading-relaxed text-[var(--text-secondary)]">
+        <p className="mt-1.5 max-w-prose break-words text-[13px] leading-relaxed text-[var(--text-secondary)] sm:mt-2 sm:text-sm">
           <HighlightText text={item.issueSummary} query={searchQuery} />
         </p>
       )}
 
       {/* Editorial Golden Quote Box (Subtle surface + hairline border, no thick left bar) */}
-      <blockquote className="mt-4 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/75 p-4">
-        <div className="mb-1.5 flex items-center justify-between gap-2">
+      <blockquote className="mt-3 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/75 p-3 sm:mt-4 sm:p-4">
+        <div className="mb-1.5 flex flex-wrap items-center justify-between gap-1.5 sm:mb-2">
           <span className="font-mono text-[10px] font-medium uppercase tracking-widest text-[var(--text-tertiary)]">
-            Golden Quote · วรรคทองอ้างอิง
+            วรรคทองอ้างอิง
           </span>
           <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={() => onToggleBasket(item.id)}
-              className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-xs font-medium transition-colors ${
+              className={`inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium transition-colors sm:py-0.5 ${
                 isInBasket
                   ? 'bg-[var(--brand-primary)] text-white dark:text-[#0E1116]'
-                  : 'text-[var(--brand-primary)] hover:bg-[var(--bg-surface)]'
+                  : 'bg-[var(--bg-surface)]/80 text-[var(--brand-primary)] hover:bg-[var(--bg-surface)] sm:bg-transparent'
               }`}
             >
               {isInBasket ? (
@@ -228,7 +228,7 @@ export const PrecedentCard: React.FC<PrecedentCardProps> = ({
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]"
+              className="inline-flex items-center gap-1 rounded bg-[var(--bg-surface)]/80 px-2 py-1 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)] sm:bg-transparent sm:py-0.5"
             >
               {justCopied ? (
                 <>
@@ -244,7 +244,7 @@ export const PrecedentCard: React.FC<PrecedentCardProps> = ({
             </button>
           </div>
         </div>
-        <p className="max-w-prose text-sm leading-[1.8] text-[var(--text-primary)]">
+        <p className="max-w-prose text-[13px] leading-[1.75] text-[var(--text-primary)] sm:text-sm sm:leading-[1.8]">
           “<HighlightText text={item.goldenQuote} query={searchQuery} />”
         </p>
       </blockquote>
@@ -316,7 +316,7 @@ export const PrecedentCard: React.FC<PrecedentCardProps> = ({
         ))}
 
         {addingTag ? (
-          <form onSubmit={handleTagSubmit} className="inline-flex items-center gap-1">
+          <form onSubmit={handleTagSubmit} className="inline-flex items-center gap-1.5">
             <input
               type="text"
               autoFocus
@@ -326,11 +326,11 @@ export const PrecedentCard: React.FC<PrecedentCardProps> = ({
                 if (!tagDraft.trim()) setAddingTag(false);
               }}
               placeholder="พิมพ์แท็ก..."
-              className="w-28 rounded border border-[var(--brand-primary)] bg-[var(--bg-surface)] px-2 py-0.5 text-xs text-[var(--text-primary)] focus:outline-none"
+              className="w-36 rounded border border-[var(--brand-primary)] bg-[var(--bg-surface)] px-2.5 py-1 text-base text-[var(--text-primary)] focus:outline-none sm:w-28 sm:px-2 sm:py-0.5 sm:text-xs"
             />
             <button
               type="submit"
-              className="rounded bg-[var(--brand-primary)] px-2 py-0.5 text-[11px] font-medium text-white dark:text-[#0E1116]"
+              className="min-h-[34px] rounded bg-[var(--brand-primary)] px-3 py-1 text-xs font-medium text-white sm:min-h-0 sm:px-2 sm:py-0.5 sm:text-[11px] dark:text-[#0E1116]"
             >
               เพิ่ม
             </button>
@@ -339,9 +339,9 @@ export const PrecedentCard: React.FC<PrecedentCardProps> = ({
           <button
             type="button"
             onClick={() => setAddingTag(true)}
-            className="inline-flex items-center gap-0.5 rounded border border-dashed border-[var(--border-strong)] px-2 py-0.5 text-[11px] text-[var(--text-tertiary)] transition-colors hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)]"
+            className="inline-flex min-h-[30px] items-center gap-0.5 rounded border border-dashed border-[var(--border-strong)] px-2.5 py-0.5 text-xs text-[var(--text-tertiary)] transition-colors hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)] sm:min-h-0 sm:px-2 sm:text-[11px]"
           >
-            <Plus className="h-2.5 w-2.5" />
+            <Plus className="h-3 w-3 sm:h-2.5 sm:w-2.5" />
             <span>#แท็ก</span>
           </button>
         )}

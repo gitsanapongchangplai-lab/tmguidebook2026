@@ -52,12 +52,52 @@ html {
   background-color: var(--bg-page);
   color: var(--text-primary);
   scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   background-color: var(--bg-page);
   color: var(--text-primary);
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+}
+
+button,
+a,
+select,
+input,
+textarea {
+  touch-action: manipulation;
+}
+
+/* Proportional mobile scale so content feels airy and shows more detail without crowding */
+@media (max-width: 639px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+/* Prevent iOS Safari & mobile browsers from auto-zooming on focus */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 .font-editorial {

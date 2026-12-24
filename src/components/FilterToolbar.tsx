@@ -40,16 +40,16 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
   const negTag = petitionType ? PETITIONS[petitionType].negativeTag : 'ฝั่งไม่ผ่าน';
 
   return (
-    <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 sm:p-4">
-      {/* Row 1: Primary Segmented Filters + View Switch */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5">
-        <div className="flex flex-wrap items-center gap-2">
+    <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5 sm:p-4">
+      {/* Row 1: Single Sleek Horizontal Filter Strip on Mobile (wraps cleanly on desktop) */}
+      <div className="no-scrollbar flex flex-nowrap items-center justify-between gap-2 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
+        <div className="flex shrink-0 items-center gap-1.5 sm:flex-wrap sm:gap-2">
           {/* Outcome Filter */}
-          <div className="inline-flex rounded-md border border-[var(--border-hairline)] bg-[var(--bg-page)] p-0.5 text-xs">
+          <div className="inline-flex shrink-0 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-page)] p-0.5 text-xs">
             <button
               type="button"
               onClick={() => onChangeFilters({ outcome: 'all' })}
-              className={`rounded px-2.5 py-1 font-medium transition-colors ${
+              className={`whitespace-nowrap rounded px-2 py-1 font-medium transition-colors sm:px-2.5 ${
                 filters.outcome === 'all'
                   ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-2xs'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -60,7 +60,7 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
             <button
               type="button"
               onClick={() => onChangeFilters({ outcome: 'positive' })}
-              className={`rounded px-2.5 py-1 font-medium transition-colors ${
+              className={`whitespace-nowrap rounded px-2 py-1 font-medium transition-colors sm:px-2.5 ${
                 filters.outcome === 'positive'
                   ? 'bg-[var(--status-positive-bg)] text-[var(--status-positive)]'
                   : 'text-[var(--text-secondary)] hover:text-[var(--status-positive)]'
@@ -71,7 +71,7 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
             <button
               type="button"
               onClick={() => onChangeFilters({ outcome: 'negative' })}
-              className={`rounded px-2.5 py-1 font-medium transition-colors ${
+              className={`whitespace-nowrap rounded px-2 py-1 font-medium transition-colors sm:px-2.5 ${
                 filters.outcome === 'negative'
                   ? 'bg-[var(--status-negative-bg)] text-[var(--status-negative)]'
                   : 'text-[var(--text-secondary)] hover:text-[var(--status-negative)]'
@@ -82,11 +82,11 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
           </div>
 
           {/* Source Body Filter */}
-          <div className="inline-flex rounded-md border border-[var(--border-hairline)] bg-[var(--bg-page)] p-0.5 text-xs">
+          <div className="inline-flex shrink-0 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-page)] p-0.5 text-xs">
             <button
               type="button"
               onClick={() => onChangeFilters({ sourceBody: 'all' })}
-              className={`rounded px-2.5 py-1 font-medium transition-colors ${
+              className={`whitespace-nowrap rounded px-2 py-1 font-medium transition-colors sm:px-2.5 ${
                 filters.sourceBody === 'all'
                   ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-2xs'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -97,7 +97,7 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
             <button
               type="button"
               onClick={() => onChangeFilters({ sourceBody: 'supreme_court' })}
-              className={`rounded px-2.5 py-1 font-medium transition-colors ${
+              className={`whitespace-nowrap rounded px-2 py-1 font-medium transition-colors sm:px-2.5 ${
                 filters.sourceBody === 'supreme_court'
                   ? 'bg-[var(--bg-surface)] text-[var(--brand-primary)] shadow-2xs'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -108,13 +108,13 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
             <button
               type="button"
               onClick={() => onChangeFilters({ sourceBody: 'dip_board' })}
-              className={`rounded px-2.5 py-1 font-medium transition-colors ${
+              className={`whitespace-nowrap rounded px-2 py-1 font-medium transition-colors sm:px-2.5 ${
                 filters.sourceBody === 'dip_board'
                   ? 'bg-[var(--bg-surface)] text-[var(--brand-primary)] shadow-2xs'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
-              คณะกรรมการฯ
+              คกก.ฯ
             </button>
           </div>
 
@@ -122,7 +122,7 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
           <button
             type="button"
             onClick={() => onChangeFilters({ starredOnly: !filters.starredOnly })}
-            className={`inline-flex h-7.5 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors ${
+            className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors ${
               filters.starredOnly
                 ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
                 : 'border-[var(--border-hairline)] bg-[var(--bg-page)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -134,11 +134,11 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
         </div>
 
         {/* View Mode Switch (List vs Split Compare) */}
-        <div className="inline-flex rounded-md border border-[var(--border-hairline)] bg-[var(--bg-page)] p-0.5 text-xs">
+        <div className="inline-flex shrink-0 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-page)] p-0.5 text-xs">
           <button
             type="button"
             onClick={() => onChangeViewMode('list')}
-            className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 font-medium transition-colors ${
+            className={`inline-flex items-center gap-1 whitespace-nowrap rounded px-2 py-1 font-medium transition-colors sm:px-2.5 ${
               viewMode === 'list'
                 ? 'bg-[var(--bg-surface)] text-[var(--brand-primary)] shadow-2xs'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -150,7 +150,7 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
           <button
             type="button"
             onClick={() => onChangeViewMode('compare')}
-            className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 font-medium transition-colors ${
+            className={`inline-flex items-center gap-1 whitespace-nowrap rounded px-2 py-1 font-medium transition-colors sm:px-2.5 ${
               viewMode === 'compare'
                 ? 'bg-[var(--bg-surface)] text-[var(--brand-primary)] shadow-2xs'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -162,46 +162,47 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
         </div>
       </div>
 
-      {/* Row 2: Inline Keyword Search, Sort by Year & Result Count */}
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2.5 border-t border-[var(--border-hairline)] pt-3 text-xs">
+      {/* Row 2: Compact Keyword Search + Sort + Result Count */}
+      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-2.5 text-xs sm:mt-3 sm:pt-3">
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
-          {/* Keyword Search Box */}
+          {/* Keyword Search Box (16px on mobile to prevent auto-zoom) */}
           {!hideKeywordInput && (
-            <div className="flex min-w-[220px] flex-1 items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-page)] px-2.5 py-1.5 transition-colors focus-within:border-[var(--brand-primary)] sm:max-w-sm">
+            <div className="flex min-w-[180px] flex-1 items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-page)] px-2.5 py-1 transition-colors focus-within:border-[var(--brand-primary)] sm:max-w-sm sm:py-1.5">
               <Search className="h-3.5 w-3.5 shrink-0 text-[var(--text-tertiary)]" />
               <input
-                type="text"
+                type="search"
+                enterKeyHint="search"
                 value={filters.keyword}
                 onChange={(e) => onChangeFilters({ keyword: e.target.value })}
-                placeholder="ค้นหาคีย์เวิร์ด ชื่อเครื่องหมาย เลขฎีกา หรือ #แท็ก..."
-                className="w-full bg-transparent text-xs text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none"
+                placeholder="ค้นหาคีย์เวิร์ด ชื่อเครื่องหมาย เลขฎีกา..."
+                className="w-full min-w-0 bg-transparent text-base text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none sm:text-xs"
               />
               {filters.keyword && (
                 <button
                   type="button"
                   onClick={() => onChangeFilters({ keyword: '' })}
                   aria-label="ล้างคำค้น"
-                  className="rounded p-0.5 text-[var(--text-tertiary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]"
+                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-[var(--text-tertiary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]"
                 >
-                  <X className="h-3 w-3" />
+                  <X className="h-3.5 w-3.5" />
                 </button>
               )}
             </div>
           )}
 
           {/* Sort by Year / Source Body */}
-          <div className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-page)] px-2.5 py-1.5">
-            <ArrowUpDown className="h-3.5 w-3.5 text-[var(--text-tertiary)]" />
+          <div className="inline-flex items-center gap-1 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-page)] px-2 py-1 sm:py-1.5">
+            <ArrowUpDown className="h-3.5 w-3.5 shrink-0 text-[var(--text-tertiary)]" />
             <select
               aria-label="เรียงลำดับตามปี"
               value={filters.sortBy}
               onChange={(e) => onChangeFilters({ sortBy: e.target.value as SortOption })}
-              className="bg-transparent text-xs text-[var(--text-primary)] focus:outline-none"
+              className="bg-transparent text-base text-[var(--text-primary)] focus:outline-none sm:text-xs"
             >
-              <option value="year_desc">ปี พ.ศ. ล่าสุดก่อน</option>
-              <option value="year_asc">ปี พ.ศ. เก่าสุดก่อน</option>
+              <option value="year_desc">ปีล่าสุดก่อน</option>
+              <option value="year_asc">ปีเก่าสุดก่อน</option>
               <option value="court_first">ศาลฎีกาขึ้นก่อน</option>
-              <option value="board_first">คณะกรรมการฯ ขึ้นก่อน</option>
+              <option value="board_first">คกก.ฯ ขึ้นก่อน</option>
             </select>
           </div>
 
@@ -212,13 +213,13 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
               className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-[var(--status-negative)] hover:bg-[var(--status-negative-bg)]"
             >
               <RotateCcw className="h-3 w-3" />
-              <span>ล้างตัวกรอง ({activeFilterCount})</span>
+              <span>ล้าง ({activeFilterCount})</span>
             </button>
           )}
         </div>
 
-        <div className="shrink-0 font-mono text-xs text-[var(--text-secondary)] tabular-nums">
-          แสดง {resultCount} จาก {totalCount} เรื่อง
+        <div className="shrink-0 font-mono text-[11px] text-[var(--text-secondary)] tabular-nums sm:text-xs">
+          {resultCount}/{totalCount} เรื่อง
         </div>
       </div>
     </div>

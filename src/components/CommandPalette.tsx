@@ -121,7 +121,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 px-4 pt-[10vh] backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 px-3 pt-3 backdrop-blur-[2px] sm:px-4 sm:pt-[10vh]"
       onClick={onClose}
     >
       <div
@@ -133,32 +133,41 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         className="w-full max-w-2xl overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl"
       >
         {/* Search Input Header */}
-        <div className="flex items-center gap-3 border-b border-[var(--border-hairline)] px-4 py-3.5">
+        <div className="flex items-center gap-2.5 border-b border-[var(--border-hairline)] px-3.5 py-3 sm:gap-3 sm:px-4 sm:py-3.5">
           <Search className="h-5 w-5 shrink-0 text-[var(--brand-primary)]" />
           <input
             ref={inputRef}
-            type="text"
+            type="search"
+            enterKeyHint="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="พิมพ์ชื่อเครื่องหมาย เลขฎีกา มาตรา จำพวกสินค้า (เช่น จำพวก 30) หรือคำสำคัญ..."
-            className="w-full bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none sm:text-base"
+            placeholder="พิมพ์ชื่อเครื่องหมาย เลขฎีกา มาตรา หรือคำสำคัญ..."
+            className="min-h-[36px] w-full min-w-0 bg-transparent text-base text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
-              className="rounded p-1 text-[var(--text-tertiary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+              aria-label="ล้างคำค้น"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded text-[var(--text-tertiary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
             >
               <X className="h-4 w-4" />
             </button>
           )}
-          <kbd className="rounded border border-[var(--border-hairline)] bg-[var(--bg-page)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-tertiary)]">
+          <button
+            type="button"
+            onClick={onClose}
+            className="shrink-0 rounded-md px-2 py-1 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] sm:hidden"
+          >
+            ปิด
+          </button>
+          <kbd className="hidden rounded border border-[var(--border-hairline)] bg-[var(--bg-page)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-tertiary)] sm:inline">
             ESC
           </kbd>
         </div>
 
         {/* Results */}
-        <div className="thin-scroll max-h-[60vh] overflow-y-auto p-2">
+        <div className="thin-scroll max-h-[70dvh] overflow-y-auto p-2 sm:max-h-[60vh]">
           {query.trim() && (
             <button
               type="button"
@@ -274,8 +283,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           )}
         </div>
 
-        {/* Footer Hints */}
-        <div className="flex items-center justify-between border-t border-[var(--border-hairline)] bg-[var(--bg-page)] px-4 py-2 text-[11px] text-[var(--text-tertiary)]">
+        {/* Footer Hints (Desktop only) */}
+        <div className="hidden items-center justify-between border-t border-[var(--border-hairline)] bg-[var(--bg-page)] px-4 py-2 text-[11px] text-[var(--text-tertiary)] sm:flex">
           <div className="flex items-center gap-3">
             <span>↑↓ เลือกรายการ</span>
             <span className="inline-flex items-center gap-1">

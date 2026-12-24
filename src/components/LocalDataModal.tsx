@@ -52,7 +52,7 @@ export const LocalDataModal: React.FC<LocalDataModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
       onClick={onClose}
     >
       <div
@@ -60,10 +60,13 @@ export const LocalDataModal: React.FC<LocalDataModalProps> = ({
         aria-modal="true"
         aria-label="จัดการข้อมูลในเครื่องและไฟล์ JSON"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl"
+        className="pb-safe max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-t-2xl border-t border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl sm:rounded-xl sm:border"
       >
+        <div className="flex justify-center pt-2.5 pb-0.5 sm:hidden">
+          <span className="h-1 w-10 rounded-full bg-[var(--border-strong)]" />
+        </div>
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-6 py-4">
+        <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-5 py-3.5 sm:px-6 sm:py-4">
           <div className="flex items-center gap-2.5">
             <Database className="h-5 w-5 text-[var(--brand-primary)]" />
             <div>

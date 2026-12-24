@@ -102,26 +102,28 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
   const displayedListItems = filteredItems.slice(0, visibleLimit);
 
   return (
-    <div className="mx-auto max-w-6xl space-y-5 px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-6xl space-y-4 px-3 py-4 sm:space-y-5 sm:px-6 sm:py-6 lg:px-8">
       {/* Search Bar & Petition Scope */}
-      <section className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
+      <section className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-5">
         <div className="font-mono text-[11px] uppercase tracking-widest text-[var(--text-tertiary)]">
           Global Search · ค้นหาทั่วคลังบรรทัดฐาน
         </div>
-        <div className="mt-2.5 flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-page)] px-3 py-2 focus-within:border-[var(--brand-primary)]">
+        <div className="mt-2.5 flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-page)] px-3 py-2 focus-within:border-[var(--brand-primary)]">
           <Search className="h-4.5 w-4.5 shrink-0 text-[var(--text-tertiary)]" />
           <input
-            type="text"
+            type="search"
+            enterKeyHint="search"
             value={query}
             onChange={(e) => onChangeQuery(e.target.value)}
-            placeholder="พิมพ์คำค้น ชื่อเครื่องหมาย เลขฎีกา จำพวกสินค้า หรือ #แฮชแท็ก..."
-            className="w-full bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none sm:text-base"
+            placeholder="พิมพ์คำค้น ชื่อเครื่องหมาย เลขฎีกา หรือ #แท็ก..."
+            className="w-full min-w-0 bg-transparent text-base text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none"
           />
           {query && (
             <button
               type="button"
               onClick={() => onChangeQuery('')}
-              className="rounded p-1 text-[var(--text-tertiary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]"
+              aria-label="ล้างคำค้น"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded text-[var(--text-tertiary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]"
             >
               <X className="h-4 w-4" />
             </button>

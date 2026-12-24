@@ -183,7 +183,7 @@ export const CaseFormModal: React.FC<CaseFormModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
       onClick={onClose}
     >
       <div
@@ -191,9 +191,12 @@ export const CaseFormModal: React.FC<CaseFormModalProps> = ({
         aria-modal="true"
         aria-label={editingItem ? 'แก้ไขคำวินิจฉัย' : 'เพิ่มคำวินิจฉัยใหม่'}
         onClick={(e) => e.stopPropagation()}
-        className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl"
+        className="flex max-h-[92dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border-t border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl sm:max-h-[90vh] sm:rounded-xl sm:border"
       >
-        <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-6 py-4">
+        <div className="flex justify-center pt-2.5 pb-0.5 sm:hidden">
+          <span className="h-1 w-10 rounded-full bg-[var(--border-strong)]" />
+        </div>
+        <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-4 py-3.5 sm:px-6 sm:py-4">
           <div>
             <h2 className="font-editorial text-xl font-semibold text-[var(--text-primary)]">
               {editingItem ? 'แก้ไขคำวินิจฉัย (บันทึกในเครื่อง)' : 'เพิ่มคำวินิจฉัยใหม่ (บันทึกในเครื่อง)'}
@@ -461,17 +464,17 @@ export const CaseFormModal: React.FC<CaseFormModalProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-2 border-t border-[var(--border-hairline)] pt-4">
+          <div className="pb-safe flex items-center justify-end gap-2 border-t border-[var(--border-hairline)] pt-4">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-md border border-[var(--border-hairline)] px-4 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]"
+              className="min-h-[44px] flex-1 rounded-md border border-[var(--border-hairline)] px-4 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] sm:min-h-0 sm:flex-none"
             >
               ยกเลิก
             </button>
             <button
               type="submit"
-              className="rounded-md bg-[var(--brand-primary)] px-5 py-2 text-sm font-medium text-white hover:bg-[var(--brand-primary-hover)] dark:text-[#0E1116]"
+              className="min-h-[44px] flex-1 rounded-md bg-[var(--brand-primary)] px-5 py-2 text-sm font-medium text-white hover:bg-[var(--brand-primary-hover)] sm:min-h-0 sm:flex-none dark:text-[#0E1116]"
             >
               บันทึกคำวินิจฉัย
             </button>
