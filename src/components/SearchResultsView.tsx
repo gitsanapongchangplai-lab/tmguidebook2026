@@ -154,7 +154,7 @@ export const SearchResultsView: React.FC<SearchResultsViewProps> = ({
                   : 'border border-[var(--border-hairline)] bg-[var(--bg-page)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
-              {p.code} {p.title}
+              {p.title}
             </button>
           ))}
         </div>

@@ -156,7 +156,6 @@ export const SectionExplorerView: React.FC<SectionExplorerViewProps> = ({
               className="flex min-h-[40px] w-full items-center justify-between gap-2 px-1 text-left lg:min-h-0 lg:items-start"
             >
               <span className="text-sm font-semibold text-[var(--text-primary)] lg:text-xs">
-                <span className="mr-1.5 font-mono text-[var(--text-tertiary)]">{group.code}</span>
                 {group.title}
               </span>
               {isCollapsed ? (
@@ -255,7 +254,7 @@ export const SectionExplorerView: React.FC<SectionExplorerViewProps> = ({
             <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-4 py-3">
               <div>
                 <div className="font-mono text-[10px] uppercase tracking-widest text-[var(--text-tertiary)]">
-                  หมวด {petition.code} · สารบัญมาตรา
+                  สารบัญมาตรา
                 </div>
                 <h2 className="font-editorial text-base font-semibold text-[var(--text-primary)]">
                   {petition.title}
@@ -282,7 +281,7 @@ export const SectionExplorerView: React.FC<SectionExplorerViewProps> = ({
         <aside className="thin-scroll sticky top-22 hidden max-h-[calc(100vh-6.5rem)] w-72 shrink-0 overflow-y-auto pr-2 lg:block">
           <div className="mb-3">
             <span className="font-mono text-[11px] uppercase tracking-widest text-[var(--text-tertiary)]">
-              หมวด {petition.code} · สารบัญมาตรา
+              สารบัญมาตรา
             </span>
             <h2 className="font-editorial mt-0.5 text-lg font-semibold text-[var(--text-primary)]">
               {petition.title}
@@ -298,8 +297,8 @@ export const SectionExplorerView: React.FC<SectionExplorerViewProps> = ({
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="min-w-0">
                 <div className="font-mono text-[10px] uppercase tracking-widest text-[var(--brand-primary)] sm:text-xs">
-                  หมวด {petition.code} {petition.title}
-                  {activeSub ? ` · ${activeSub.code}` : ' · ภาพรวมทุกมาตรา'}
+                  {petition.title}
+                  {activeSub ? '' : ' · ภาพรวมทุกมาตรา'}
                 </div>
                 <h1 className="font-editorial mt-0.5 text-lg font-semibold text-[var(--text-primary)] sm:mt-1 sm:text-[26px]">
                   {activeSub ? activeSub.statRef : `แนวบรรทัดฐานคำขอ${petition.title}`}

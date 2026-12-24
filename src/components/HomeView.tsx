@@ -196,18 +196,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
               >
                 <div>
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-mono text-xs font-medium tracking-widest text-[var(--brand-primary)] tabular-nums">
-                      หมวด {petition.code}
-                    </span>
-                    <span className="font-mono text-xs text-[var(--text-tertiary)] tabular-nums">
+                    <h3 className="font-editorial text-xl font-semibold text-[var(--text-primary)] group-hover:text-[var(--brand-primary)]">
+                      {petition.title}
+                    </h3>
+                    <span className="shrink-0 font-mono text-xs text-[var(--text-tertiary)] tabular-nums">
                       {subCount} มาตราย่อย · {pStats.total} เรื่อง
                     </span>
                   </div>
-
-                  <h3 className="font-editorial mt-3 text-xl font-semibold text-[var(--text-primary)] group-hover:text-[var(--brand-primary)]">
-                    {petition.title}
-                  </h3>
-                  <p className="font-mono text-[11px] text-[var(--text-tertiary)]">
+                  <p className="mt-0.5 font-mono text-[11px] text-[var(--text-tertiary)]">
                     {petition.subtitle}
                   </p>
 

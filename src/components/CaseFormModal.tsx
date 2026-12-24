@@ -234,7 +234,7 @@ export const CaseFormModal: React.FC<CaseFormModalProps> = ({
               >
                 {PETITION_LIST.map((p) => (
                   <option key={p.id} value={p.id}>
-                    {p.code} {p.title}
+                    {p.title}
                   </option>
                 ))}
               </select>

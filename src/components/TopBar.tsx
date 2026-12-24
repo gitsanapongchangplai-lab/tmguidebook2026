@@ -90,15 +90,12 @@ export const TopBar: React.FC<TopBarProps> = ({
                 key={petition.id}
                 type="button"
                 onClick={() => onSelectPetition(petition.id)}
-                className={`whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+                className={`whitespace-nowrap rounded-md border px-3 py-1.5 text-sm font-medium transition-colors ${
                   isActive
-                    ? 'bg-[var(--bg-subtle)] text-[var(--brand-primary)]'
-                    : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]/60 hover:text-[var(--text-primary)]'
+                    ? 'border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--brand-primary)]'
+                    : 'border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]/60 hover:text-[var(--text-primary)]'
                 }`}
               >
-                <span className="mr-1.5 font-mono text-xs text-[var(--text-tertiary)] tabular-nums">
-                  {petition.code}
-                </span>
                 {petition.title}
               </button>
             );
@@ -116,9 +113,6 @@ export const TopBar: React.FC<TopBarProps> = ({
           >
             <Search className="h-4 w-4 shrink-0" />
             <span className="hidden md:inline whitespace-nowrap">ค้นหาด่วน</span>
-            <kbd className="hidden rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-tertiary)] md:inline">
-              ⌘K
-            </kbd>
           </button>
 
           {/* Desktop Basket Trigger (Mobile accesses Basket in Bottom Tab Bar) */}

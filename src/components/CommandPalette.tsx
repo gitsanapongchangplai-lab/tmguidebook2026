@@ -215,9 +215,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                         </div>
                       </div>
                     </div>
-                    <span className="font-mono text-xs text-[var(--text-tertiary)] tabular-nums">
-                      {sub.code}
-                    </span>
                   </button>
                 );
               })}
